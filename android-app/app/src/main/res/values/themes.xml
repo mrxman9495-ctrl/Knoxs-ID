@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.KnoxsID" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#00C2A8</item>
+        <item name="android:statusBarColor">#07131F</item>
+        <item name="android:navigationBarColor">#07131F</item>
+    </style>
+</resources>
