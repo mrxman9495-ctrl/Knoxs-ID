@@ -16,6 +16,13 @@ Knox ID is an original digital ID wallet concept — a personal wallet app idea 
 
 Knox ID is an original XENO Technology concept. It is **not** a government app, it does not impersonate any government service (such as Absher or any national ID system), and it does not connect to any government server. Never enter government passwords, OTPs, or official ID credentials into unofficial apps.
 
+## Backend
+
+Free backend/database starter is in [`backend/`](backend/README.md):
+Supabase schema + Row Level Security, private storage, Firebase rules
+alternative, API structure and Bangla setup steps. No account or secrets
+are included; the owner creates the free Supabase project.
+
 ## Status
 
-README only — concept stage. No app code or APK yet.
+Concept + backend starter. No app code or APK yet.

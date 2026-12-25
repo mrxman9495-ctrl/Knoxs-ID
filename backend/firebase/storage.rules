@@ -1,0 +1,9 @@
+rules_version = '2';
+// Knox ID private files: only the owner can read/write own folder.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /users/{uid}/{allPaths=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
