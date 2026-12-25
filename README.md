@@ -26,3 +26,11 @@ are included; the owner creates the free Supabase project.
 ## Status
 
 Concept + backend starter. No app code or APK yet.
+
+## Backend & Admin Control System
+
+Full Firebase backend + web admin panel is in
+[`xeno-knoxs-server/`](xeno-knoxs-server/README.md): admin dashboard, user
+ban/unban/suspend/delete/roles, app config (maintenance, minimum version,
+announcements), Firestore Rules, App Check support, audit logs, Vercel
+deployment guide in Bangla. No secrets included; deployment is the owner's step.

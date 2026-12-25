@@ -1,0 +1,1 @@
+{"dependencies":{"firebase-admin":"^12.0.0"},"description":"XENO KNOXS ID admin dashboard + privileged API (Vercel)","engines":{"node":">=18"},"name":"xeno-knoxs-id-admin-panel","private":true,"scripts":{"dev":"vercel dev","test":"node --test test/*.test.js"},"version":"1.0.0"}

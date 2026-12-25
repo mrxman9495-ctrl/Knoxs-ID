@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.19.2","firebase-admin":"^12.0.0"},"description":"XENO KNOXS ID privileged backend API (Express alternative to Vercel functions)","engines":{"node":">=18"},"name":"xeno-knoxs-id-backend","private":true,"scripts":{"set-admin":"node scripts/set-admin.js","start":"node server.js"},"version":"1.0.0"}

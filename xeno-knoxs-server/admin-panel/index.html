@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XENO — KNOXS ID Admin</title>
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><div class="brand"><span class="logo">K</span><div><b>XENO</b><small>KNOXS ID ADMIN</small></div></div>
+<div id="who" class="who"></div></header>
+
+<section id="setup" class="card hidden"><h2>Setup needed</h2>
+<p>Firebase web config is missing. Add the <code>FIREBASE_WEB_*</code> environment variables in Vercel, then redeploy. Bangla steps: <code>docs/DEPLOYMENT.md</code>.</p></section>
+
+<section id="login" class="card narrow hidden"><h2>Admin login</h2>
+<label>Email<input id="email" type="email" autocomplete="username"></label>
+<label>Password<input id="password" type="password" autocomplete="current-password"></label>
+<button id="loginBtn" class="primary">Login</button>
+<button id="resetBtn" class="ghost">Forgot password</button>
+<p id="loginMsg" class="msg"></p></section>
+
+<main id="app" class="hidden">
+<nav>
+<button data-tab="dashboard" class="active">Dashboard</button>
+<button data-tab="users">Users</button>
+<button data-tab="config">App Config</button>
+<button data-tab="announce">Announcements</button>
+<button data-tab="audit">Audit Logs</button>
+<button id="logoutBtn" class="ghost">Logout</button></nav>
+
+<section id="tab-dashboard" class="tab">
+<div class="grid" id="stats"></div>
+<div class="card"><h3>Backend status</h3><p id="health">Checking…</p>
+<h3>Recent activity</h3><ul id="recent" class="list"></ul></div></section>
+
+<section id="tab-users" class="tab hidden"><div class="card">
+<div class="row"><input id="search" placeholder="Search email / name / UID">
+<select id="statusFilter"><option value="">All status</option><option>active</option><option>suspended</option><option>banned</option></select>
+<select id="roleFilter"><option value="">All roles</option><option>user</option><option>admin</option><option>superadmin</option></select>
+<button id="searchBtn" class="primary">Search</button></div>
+<div class="tablewrap"><table><thead><tr><th>User</th><th>Role</th><th>Status</th><th>Registered</th><th>Last login</th><th>Actions</th></tr></thead>
+<tbody id="userRows"></tbody></table></div><p id="userMsg" class="msg"></p></div></section>
+
+<section id="tab-config" class="tab hidden"><div class="card"><h3>App configuration</h3>
+<label class="check"><input type="checkbox" id="cfgMaintenance"> Maintenance mode</label>
+<label>Maintenance message<input id="cfgMaintenanceMsg"></label>
+<label class="check"><input type="checkbox" id="cfgRegistration"> Registration enabled</label>
+<label class="check"><input type="checkbox" id="cfgService"> Service available</label>
+<label>Minimum supported versionCode<input id="cfgMinVersion" type="number" min="0"></label>
+<label>Latest version name<input id="cfgLatest"></label>
+<label>Update URL (https)<input id="cfgUpdateUrl" placeholder="https://…"></label>
+<label>Announcement message<input id="cfgAnnouncement"></label>
+<button id="saveConfig" class="primary">Save config</button><p id="cfgMsg" class="msg"></p></div></section>
+
+<section id="tab-announce" class="tab hidden"><div class="card"><h3>New announcement</h3>
+<label>Title<input id="annTitle"></label>
+<label>Message<textarea id="annMsg" rows="3"></textarea></label>
+<button id="annCreate" class="primary">Publish</button><p id="annOut" class="msg"></p>
+<ul id="annList" class="list"></ul></div></section>
+
+<section id="tab-audit" class="tab hidden"><div class="card"><h3>Audit logs</h3>
+<ul id="auditList" class="list"></ul></div></section>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>

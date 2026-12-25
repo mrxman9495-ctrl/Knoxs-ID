@@ -1,0 +1,68 @@
+rules_version = '2';
+// XENO KNOXS ID — Firestore Security Rules
+// Client (Android/web) can never grant itself admin, ban, or edit config.
+// All privileged writes go through the backend API (Admin SDK bypasses rules).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && (
+        request.auth.token.admin == true ||
+        (exists(/databases/$(database)/documents/admins/$(request.auth.uid)) &&
+         get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active != false));
+    }
+    function myStatus() {
+      return exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status
+        : 'active';
+    }
+    function registrationOpen() {
+      return !exists(/databases/$(database)/documents/app_config/main) ||
+        get(/databases/$(database)/documents/app_config/main).data.registrationEnabled != false;
+    }
+
+    // users/{uid}: own profile. Create only as active normal user.
+    // Update only safe profile fields; role/status are backend-only.
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn() && request.auth.uid == uid && registrationOpen()
+        && request.resource.data.role == 'user'
+        && request.resource.data.status == 'active'
+        && request.resource.data.email == request.auth.token.email;
+      allow update: if signedIn() && request.auth.uid == uid && myStatus() == 'active'
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.status == resource.data.status
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['displayName', 'photoUrl', 'lastLoginAt', 'updatedAt', 'fcmToken']);
+      allow delete: if false; // backend only, with confirmation + audit
+    }
+
+    // admins/{uid}: read own record only; writes backend-only.
+    match /admins/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow write: if false;
+    }
+
+    // app_config/main: app reads maintenance/version/announcement. No client writes.
+    match /app_config/{doc} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // announcements: signed-in users read active ones. No client writes.
+    match /announcements/{id} {
+      allow read: if signedIn() && (resource.data.active == true || isAdmin());
+      allow write: if false;
+    }
+
+    // audit_logs: admin read (panel uses backend API), never client-written.
+    match /audit_logs/{id} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}
